@@ -1,0 +1,1932 @@
+{
+  "schema_version": "1.0",
+  "currency": "USD",
+  "notes": [
+    "Prices are reference anchors (street averages) and should be treated as variables.",
+    "Option names are examples; app should map to retailer SKUs dynamically."
+  ],
+  "dimensions": {
+    "use_cases": [
+      "gaming",
+      "content_creation",
+      "workstation",
+      "video_editing",
+      "digital_art",
+      "music_production"
+    ],
+    "categories": [
+      "gpu",
+      "cpu",
+      "ram",
+      "storage",
+      "motherboard",
+      "cooler",
+      "case",
+      "psu"
+    ],
+    "tiers": [
+      "entry",
+      "mid",
+      "high"
+    ]
+  },
+  "catalog": {
+    "gpu": [
+      {
+        "id": "gpu_001",
+        "name": "AMD Radeon RX 6700 XT",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "1440p_value",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_002",
+        "name": "AMD Radeon RX 7800 XT 16GB",
+        "price_usd": {
+          "min": 470.0,
+          "max": 470.0
+        },
+        "tags": [
+          "1440p_sweet_spot",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_003",
+        "name": "NVIDIA GeForce RTX 4080 Super",
+        "price_usd": {
+          "min": 1000.0,
+          "max": 1000.0
+        },
+        "tags": [
+          "4k_high_end",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_004",
+        "name": "NVIDIA GeForce RTX 3060 12GB",
+        "price_usd": {
+          "min": 280.0,
+          "max": 280.0
+        },
+        "tags": [
+          "creator",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_005",
+        "name": "NVIDIA GeForce RTX 4070 Super",
+        "price_usd": {
+          "min": 600.0,
+          "max": 600.0
+        },
+        "tags": [
+          "creator",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_006",
+        "name": "NVIDIA GeForce RTX 4070 Ti Super",
+        "price_usd": {
+          "min": 800.0,
+          "max": 800.0
+        },
+        "tags": [
+          "workstation",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_007",
+        "name": "NVIDIA GeForce RTX 4090",
+        "price_usd": {
+          "min": 1800.0,
+          "max": 1800.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_008",
+        "name": "NVIDIA GeForce RTX 4070",
+        "price_usd": {
+          "min": 550.0,
+          "max": 550.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_009",
+        "name": "Integrated GPU / No discrete GPU",
+        "price_usd": {
+          "min": 0.0,
+          "max": 150.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": "Some builds may use iGPU (0) or a basic dGPU for displays (up to ~$150)."
+      },
+      {
+        "id": "gpu_010",
+        "name": "NVIDIA GeForce RTX 3050",
+        "price_usd": {
+          "min": 250.0,
+          "max": 250.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "gpu_011",
+        "name": "NVIDIA GeForce RTX 3060 12GB",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ],
+    "cpu": [
+      {
+        "id": "cpu_001",
+        "name": "AMD Ryzen 5 5600",
+        "price_usd": {
+          "min": 140.0,
+          "max": 140.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_002",
+        "name": "AMD Ryzen 5 7600",
+        "price_usd": {
+          "min": 260.0,
+          "max": 260.0
+        },
+        "tags": [
+          "mid",
+          "am5"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_003",
+        "name": "AMD Ryzen 7 7800X3D",
+        "price_usd": {
+          "min": 380.0,
+          "max": 380.0
+        },
+        "tags": [
+          "high",
+          "gaming_top"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_004",
+        "name": "AMD Ryzen 7 5700X",
+        "price_usd": {
+          "min": 190.0,
+          "max": 190.0
+        },
+        "tags": [
+          "creator",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_005",
+        "name": "AMD Ryzen 9 7900",
+        "price_usd": {
+          "min": 430.0,
+          "max": 430.0
+        },
+        "tags": [
+          "creator",
+          "mid",
+          "am5"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_006",
+        "name": "AMD Ryzen 9 7950X",
+        "price_usd": {
+          "min": 550.0,
+          "max": 550.0
+        },
+        "tags": [
+          "creator",
+          "high",
+          "am5"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_007",
+        "name": "AMD Ryzen 9 5900X",
+        "price_usd": {
+          "min": 280.0,
+          "max": 280.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_008",
+        "name": "AMD Threadripper (platform)",
+        "price_usd": {
+          "min": 1500.0,
+          "max": 1500.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": "Platform-level anchor; CPU+board+RAM costs can exceed this alone."
+      },
+      {
+        "id": "cpu_009",
+        "name": "AMD Ryzen 7 5800X",
+        "price_usd": {
+          "min": 240.0,
+          "max": 240.0
+        },
+        "tags": [
+          "video",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cpu_010",
+        "name": "AMD Ryzen 7 7700",
+        "price_usd": {
+          "min": 330.0,
+          "max": 330.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      }
+    ],
+    "ram": [
+      {
+        "id": "ram_001",
+        "name": "16GB DDR4-3600 (2x8GB)",
+        "price_usd": {
+          "min": 60.0,
+          "max": 60.0
+        },
+        "tags": [
+          "entry",
+          "ddr4"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_002",
+        "name": "32GB DDR5-6000 (2x16GB)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "mid",
+          "ddr5"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_003",
+        "name": "64GB DDR5-6000 (2x32GB)",
+        "price_usd": {
+          "min": 220.0,
+          "max": 220.0
+        },
+        "tags": [
+          "high",
+          "ddr5"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_004",
+        "name": "32GB RAM",
+        "price_usd": {
+          "min": 100.0,
+          "max": 100.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_005",
+        "name": "64GB RAM",
+        "price_usd": {
+          "min": 220.0,
+          "max": 220.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_006",
+        "name": "128GB RAM",
+        "price_usd": {
+          "min": 420.0,
+          "max": 420.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_007",
+        "name": "32GB RAM (Workstation)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_008",
+        "name": "64GB RAM (Workstation)",
+        "price_usd": {
+          "min": 240.0,
+          "max": 240.0
+        },
+        "tags": [
+          "workstation",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_009",
+        "name": "128GB ECC-capable RAM",
+        "price_usd": {
+          "min": 600.0,
+          "max": 600.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": "ECC pricing varies by platform."
+      },
+      {
+        "id": "ram_010",
+        "name": "32GB RAM (Video)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "video",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_011",
+        "name": "64GB RAM (Video)",
+        "price_usd": {
+          "min": 240.0,
+          "max": 240.0
+        },
+        "tags": [
+          "video",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_012",
+        "name": "128GB RAM (Video)",
+        "price_usd": {
+          "min": 420.0,
+          "max": 420.0
+        },
+        "tags": [
+          "video",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_013",
+        "name": "32GB RAM (Art)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "art",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_014",
+        "name": "64GB RAM (Art)",
+        "price_usd": {
+          "min": 240.0,
+          "max": 240.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_015",
+        "name": "128GB RAM (Art)",
+        "price_usd": {
+          "min": 420.0,
+          "max": 420.0
+        },
+        "tags": [
+          "art",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_016",
+        "name": "32GB RAM (Music)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_017",
+        "name": "64GB RAM (Music)",
+        "price_usd": {
+          "min": 240.0,
+          "max": 240.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "ram_018",
+        "name": "128GB RAM (Music)",
+        "price_usd": {
+          "min": 420.0,
+          "max": 420.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ],
+    "storage": [
+      {
+        "id": "storage_001",
+        "name": "1TB NVMe SSD (Gen3)",
+        "price_usd": {
+          "min": 60.0,
+          "max": 60.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_002",
+        "name": "2TB NVMe SSD (Gen4)",
+        "price_usd": {
+          "min": 110.0,
+          "max": 110.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_003",
+        "name": "4TB NVMe SSD (Gen4)",
+        "price_usd": {
+          "min": 250.0,
+          "max": 250.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_004",
+        "name": "1TB NVMe SSD",
+        "price_usd": {
+          "min": 60.0,
+          "max": 60.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_005",
+        "name": "2TB NVMe SSD",
+        "price_usd": {
+          "min": 110.0,
+          "max": 110.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_006",
+        "name": "2TB NVMe + 4TB SSD",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": "Composite storage budget anchor."
+      },
+      {
+        "id": "storage_007",
+        "name": "1TB NVMe SSD (fast)",
+        "price_usd": {
+          "min": 70.0,
+          "max": 70.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_008",
+        "name": "2TB NVMe SSD (fast)",
+        "price_usd": {
+          "min": 130.0,
+          "max": 130.0
+        },
+        "tags": [
+          "workstation",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_009",
+        "name": "NVMe RAID / multi-drive scratch pool",
+        "price_usd": {
+          "min": 400.0,
+          "max": 400.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_010",
+        "name": "2TB NVMe SSD (Video)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "video",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_011",
+        "name": "2TB NVMe + 4TB SSD (Video)",
+        "price_usd": {
+          "min": 320.0,
+          "max": 320.0
+        },
+        "tags": [
+          "video",
+          "mid"
+        ],
+        "notes": "Composite storage budget anchor."
+      },
+      {
+        "id": "storage_012",
+        "name": "Multi-NVMe scratch + archive pool",
+        "price_usd": {
+          "min": 600.0,
+          "max": 600.0
+        },
+        "tags": [
+          "video",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_013",
+        "name": "1TB NVMe SSD (Art)",
+        "price_usd": {
+          "min": 70.0,
+          "max": 70.0
+        },
+        "tags": [
+          "art",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_014",
+        "name": "2TB NVMe SSD (Art)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_015",
+        "name": "2TB NVMe + SSD (Art)",
+        "price_usd": {
+          "min": 250.0,
+          "max": 250.0
+        },
+        "tags": [
+          "art",
+          "high"
+        ],
+        "notes": "Composite storage budget anchor."
+      },
+      {
+        "id": "storage_016",
+        "name": "2TB NVMe SSD (Music libraries)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "storage_017",
+        "name": "2TB NVMe + 4TB SSD (Music)",
+        "price_usd": {
+          "min": 320.0,
+          "max": 320.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": "Composite storage budget anchor."
+      },
+      {
+        "id": "storage_018",
+        "name": "Large NVMe/SSD pool (Music)",
+        "price_usd": {
+          "min": 600.0,
+          "max": 600.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ],
+    "motherboard": [
+      {
+        "id": "motherboard_001",
+        "name": "AMD B550 ATX/mATX",
+        "price_usd": {
+          "min": 110.0,
+          "max": 110.0
+        },
+        "tags": [
+          "am4",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_002",
+        "name": "AMD B650 ATX",
+        "price_usd": {
+          "min": 140.0,
+          "max": 140.0
+        },
+        "tags": [
+          "am5",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_003",
+        "name": "AMD X670E ATX",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "am5",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_004",
+        "name": "AMD B550 / Intel B660 Board",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_005",
+        "name": "AMD B650 / Intel Z790 Board",
+        "price_usd": {
+          "min": 150.0,
+          "max": 150.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_006",
+        "name": "AMD X670 / Intel Z790 High-VRM Board",
+        "price_usd": {
+          "min": 320.0,
+          "max": 320.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_007",
+        "name": "AMD B550 Board (Workstation entry)",
+        "price_usd": {
+          "min": 140.0,
+          "max": 140.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_008",
+        "name": "AMD X670 Board",
+        "price_usd": {
+          "min": 350.0,
+          "max": 350.0
+        },
+        "tags": [
+          "workstation",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_009",
+        "name": "WRX80 / workstation chipset board",
+        "price_usd": {
+          "min": 900.0,
+          "max": 900.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_010",
+        "name": "AMD B550 Board (Video)",
+        "price_usd": {
+          "min": 130.0,
+          "max": 130.0
+        },
+        "tags": [
+          "video",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_011",
+        "name": "AMD B650E Board",
+        "price_usd": {
+          "min": 220.0,
+          "max": 220.0
+        },
+        "tags": [
+          "video",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_012",
+        "name": "AMD X670E Board",
+        "price_usd": {
+          "min": 350.0,
+          "max": 350.0
+        },
+        "tags": [
+          "video",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_013",
+        "name": "AMD B550 Board (Art)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "art",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_014",
+        "name": "AMD B650 Board (Art)",
+        "price_usd": {
+          "min": 150.0,
+          "max": 150.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_015",
+        "name": "AMD X670 Board (Art)",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "art",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_016",
+        "name": "AMD B550 Board (Music)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_017",
+        "name": "AMD B650 Board (Music)",
+        "price_usd": {
+          "min": 150.0,
+          "max": 150.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "motherboard_018",
+        "name": "AMD X670 Board (USB-rich)",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ],
+    "cooler": [
+      {
+        "id": "cooler_001",
+        "name": "Stock / Budget Air Cooler",
+        "price_usd": {
+          "min": 0.0,
+          "max": 30.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": "Price range depending on CPU bundle and cooler choice."
+      },
+      {
+        "id": "cooler_002",
+        "name": "Dual-tower Air Cooler",
+        "price_usd": {
+          "min": 40.0,
+          "max": 40.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_003",
+        "name": "360mm AIO Liquid Cooler",
+        "price_usd": {
+          "min": 160.0,
+          "max": 160.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_004",
+        "name": "Air Cooler (Creator)",
+        "price_usd": {
+          "min": 40.0,
+          "max": 40.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_005",
+        "name": "280mm AIO Liquid Cooler",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_006",
+        "name": "360mm AIO Liquid Cooler (Creator)",
+        "price_usd": {
+          "min": 180.0,
+          "max": 180.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_007",
+        "name": "High-end Air Cooler",
+        "price_usd": {
+          "min": 60.0,
+          "max": 60.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_008",
+        "name": "360mm AIO Liquid Cooler",
+        "price_usd": {
+          "min": 180.0,
+          "max": 180.0
+        },
+        "tags": [
+          "workstation",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_009",
+        "name": "Custom loop cooling (budget anchor)",
+        "price_usd": {
+          "min": 500.0,
+          "max": 500.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_010",
+        "name": "Air Cooler (Video)",
+        "price_usd": {
+          "min": 50.0,
+          "max": 50.0
+        },
+        "tags": [
+          "video",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_011",
+        "name": "280mm AIO Liquid Cooler",
+        "price_usd": {
+          "min": 130.0,
+          "max": 130.0
+        },
+        "tags": [
+          "video",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_012",
+        "name": "360mm AIO Liquid Cooler (Video)",
+        "price_usd": {
+          "min": 180.0,
+          "max": 180.0
+        },
+        "tags": [
+          "video",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_013",
+        "name": "Air Cooler (Art)",
+        "price_usd": {
+          "min": 40.0,
+          "max": 40.0
+        },
+        "tags": [
+          "art",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_014",
+        "name": "Air Cooler (Higher-capacity)",
+        "price_usd": {
+          "min": 70.0,
+          "max": 70.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_015",
+        "name": "280mm AIO Liquid Cooler (Art)",
+        "price_usd": {
+          "min": 140.0,
+          "max": 140.0
+        },
+        "tags": [
+          "art",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_016",
+        "name": "Quiet Air Cooler",
+        "price_usd": {
+          "min": 60.0,
+          "max": 60.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_017",
+        "name": "Large Quiet Air Cooler",
+        "price_usd": {
+          "min": 90.0,
+          "max": 90.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "cooler_018",
+        "name": "Low-RPM / silent-leaning AIO",
+        "price_usd": {
+          "min": 160.0,
+          "max": 160.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ],
+    "case": [
+      {
+        "id": "case_001",
+        "name": "Airflow-focused mATX Case",
+        "price_usd": {
+          "min": 70.0,
+          "max": 70.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_002",
+        "name": "Airflow-focused ATX Mid-Tower",
+        "price_usd": {
+          "min": 90.0,
+          "max": 90.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_003",
+        "name": "Premium ATX Airflow Case",
+        "price_usd": {
+          "min": 180.0,
+          "max": 180.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_004",
+        "name": "ATX Case",
+        "price_usd": {
+          "min": 80.0,
+          "max": 80.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_005",
+        "name": "ATX Case (Mid)",
+        "price_usd": {
+          "min": 100.0,
+          "max": 100.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_006",
+        "name": "Premium Case",
+        "price_usd": {
+          "min": 160.0,
+          "max": 160.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_007",
+        "name": "ATX Case (Workstation)",
+        "price_usd": {
+          "min": 90.0,
+          "max": 90.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_008",
+        "name": "E-ATX Case",
+        "price_usd": {
+          "min": 150.0,
+          "max": 150.0
+        },
+        "tags": [
+          "workstation",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_009",
+        "name": "Workstation chassis",
+        "price_usd": {
+          "min": 300.0,
+          "max": 300.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_010",
+        "name": "ATX Case (Video)",
+        "price_usd": {
+          "min": 90.0,
+          "max": 90.0
+        },
+        "tags": [
+          "video",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_011",
+        "name": "ATX Case (Video Mid)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "video",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_012",
+        "name": "Large ATX/E-ATX Case",
+        "price_usd": {
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tags": [
+          "video",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_013",
+        "name": "ATX Case (Art)",
+        "price_usd": {
+          "min": 90.0,
+          "max": 90.0
+        },
+        "tags": [
+          "art",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_014",
+        "name": "ATX Case (Art Mid)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_015",
+        "name": "Premium Aesthetic Case",
+        "price_usd": {
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tags": [
+          "art",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_016",
+        "name": "Noise-dampened ATX case",
+        "price_usd": {
+          "min": 110.0,
+          "max": 110.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_017",
+        "name": "Quiet ATX case (higher airflow)",
+        "price_usd": {
+          "min": 150.0,
+          "max": 150.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "case_018",
+        "name": "Studio-grade silent case",
+        "price_usd": {
+          "min": 220.0,
+          "max": 220.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ],
+    "psu": [
+      {
+        "id": "psu_001",
+        "name": "650W 80+ Bronze PSU",
+        "price_usd": {
+          "min": 70.0,
+          "max": 70.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_002",
+        "name": "750W 80+ Gold PSU",
+        "price_usd": {
+          "min": 100.0,
+          "max": 100.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_003",
+        "name": "850W 80+ Gold PSU",
+        "price_usd": {
+          "min": 160.0,
+          "max": 160.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_004",
+        "name": "750W 80+ Gold PSU (Creator)",
+        "price_usd": {
+          "min": 100.0,
+          "max": 100.0
+        },
+        "tags": [
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_005",
+        "name": "850W 80+ Gold PSU (Creator)",
+        "price_usd": {
+          "min": 130.0,
+          "max": 130.0
+        },
+        "tags": [
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_006",
+        "name": "1000W 80+ Gold PSU",
+        "price_usd": {
+          "min": 200.0,
+          "max": 200.0
+        },
+        "tags": [
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_007",
+        "name": "850W 80+ Gold PSU",
+        "price_usd": {
+          "min": 140.0,
+          "max": 140.0
+        },
+        "tags": [
+          "workstation",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_008",
+        "name": "1600W 80+ Platinum PSU",
+        "price_usd": {
+          "min": 450.0,
+          "max": 450.0
+        },
+        "tags": [
+          "workstation",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_009",
+        "name": "850W 80+ Gold PSU",
+        "price_usd": {
+          "min": 130.0,
+          "max": 130.0
+        },
+        "tags": [
+          "video",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_010",
+        "name": "650W 80+ Gold PSU",
+        "price_usd": {
+          "min": 90.0,
+          "max": 90.0
+        },
+        "tags": [
+          "art",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_011",
+        "name": "750W 80+ Gold PSU",
+        "price_usd": {
+          "min": 110.0,
+          "max": 110.0
+        },
+        "tags": [
+          "art",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_012",
+        "name": "850W 80+ Gold PSU",
+        "price_usd": {
+          "min": 150.0,
+          "max": 150.0
+        },
+        "tags": [
+          "art",
+          "high"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_013",
+        "name": "650W 80+ Gold PSU (quiet)",
+        "price_usd": {
+          "min": 100.0,
+          "max": 100.0
+        },
+        "tags": [
+          "music",
+          "entry"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_014",
+        "name": "750W 80+ Gold PSU (quiet)",
+        "price_usd": {
+          "min": 120.0,
+          "max": 120.0
+        },
+        "tags": [
+          "music",
+          "mid"
+        ],
+        "notes": ""
+      },
+      {
+        "id": "psu_015",
+        "name": "850W 80+ Platinum PSU",
+        "price_usd": {
+          "min": 180.0,
+          "max": 180.0
+        },
+        "tags": [
+          "music",
+          "high"
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "use_cases": {
+    "gaming": {
+      "name": "gaming",
+      "budget_allocation_percent": {
+        "gpu": 40,
+        "cpu": 25,
+        "ram": 10,
+        "storage": 8,
+        "motherboard": 8,
+        "cooler": 5,
+        "case": 2,
+        "psu": 2
+      },
+      "options_by_tier": {
+        "entry": {
+          "gpu": "gpu_001",
+          "cpu": "cpu_001",
+          "ram": "ram_001",
+          "storage": "storage_001",
+          "motherboard": "motherboard_001",
+          "cooler": "cooler_001",
+          "case": "case_001",
+          "psu": "psu_001"
+        },
+        "mid": {
+          "gpu": "gpu_002",
+          "cpu": "cpu_002",
+          "ram": "ram_002",
+          "storage": "storage_002",
+          "motherboard": "motherboard_002",
+          "cooler": "cooler_002",
+          "case": "case_002",
+          "psu": "psu_002"
+        },
+        "high": {
+          "gpu": "gpu_003",
+          "cpu": "cpu_003",
+          "ram": "ram_003",
+          "storage": "storage_003",
+          "motherboard": "motherboard_003",
+          "cooler": "cooler_003",
+          "case": "case_003",
+          "psu": "psu_003"
+        }
+      }
+    },
+    "content_creation": {
+      "name": "content_creation",
+      "budget_allocation_percent": {
+        "gpu": 30,
+        "cpu": 30,
+        "ram": 15,
+        "storage": 10,
+        "motherboard": 8,
+        "cooler": 5,
+        "case": 1,
+        "psu": 1
+      },
+      "options_by_tier": {
+        "entry": {
+          "gpu": "gpu_004",
+          "cpu": "cpu_004",
+          "ram": "ram_004",
+          "storage": "storage_004",
+          "motherboard": "motherboard_004",
+          "cooler": "cooler_004",
+          "case": "case_004",
+          "psu": "psu_004"
+        },
+        "mid": {
+          "gpu": "gpu_005",
+          "cpu": "cpu_005",
+          "ram": "ram_005",
+          "storage": "storage_005",
+          "motherboard": "motherboard_005",
+          "cooler": "cooler_005",
+          "case": "case_005",
+          "psu": "psu_005"
+        },
+        "high": {
+          "gpu": "gpu_003",
+          "cpu": "cpu_006",
+          "ram": "ram_006",
+          "storage": "storage_006",
+          "motherboard": "motherboard_006",
+          "cooler": "cooler_006",
+          "case": "case_006",
+          "psu": "psu_006"
+        }
+      }
+    },
+    "workstation": {
+      "name": "workstation",
+      "budget_allocation_percent": {
+        "gpu": 35,
+        "cpu": 35,
+        "ram": 15,
+        "storage": 5,
+        "motherboard": 7,
+        "cooler": 2,
+        "case": 0.5,
+        "psu": 0.5
+      },
+      "options_by_tier": {
+        "entry": {
+          "gpu": "gpu_004",
+          "cpu": "cpu_007",
+          "ram": "ram_007",
+          "storage": "storage_007",
+          "motherboard": "motherboard_007",
+          "cooler": "cooler_007",
+          "case": "case_007",
+          "psu": "psu_007"
+        },
+        "mid": {
+          "gpu": "gpu_006",
+          "cpu": "cpu_006",
+          "ram": "ram_008",
+          "storage": "storage_008",
+          "motherboard": "motherboard_008",
+          "cooler": "cooler_008",
+          "case": "case_008",
+          "psu": "psu_006"
+        },
+        "high": {
+          "gpu": "gpu_007",
+          "cpu": "cpu_008",
+          "ram": "ram_009",
+          "storage": "storage_009",
+          "motherboard": "motherboard_009",
+          "cooler": "cooler_009",
+          "case": "case_009",
+          "psu": "psu_008"
+        }
+      }
+    },
+    "video_editing": {
+      "name": "video_editing",
+      "budget_allocation_percent": {
+        "gpu": 25,
+        "cpu": 30,
+        "ram": 15,
+        "storage": 15,
+        "motherboard": 8,
+        "cooler": 4,
+        "case": 2,
+        "psu": 1
+      },
+      "options_by_tier": {
+        "entry": {
+          "gpu": "gpu_004",
+          "cpu": "cpu_009",
+          "ram": "ram_010",
+          "storage": "storage_010",
+          "motherboard": "motherboard_010",
+          "cooler": "cooler_010",
+          "case": "case_010",
+          "psu": "psu_002"
+        },
+        "mid": {
+          "gpu": "gpu_005",
+          "cpu": "cpu_005",
+          "ram": "ram_011",
+          "storage": "storage_011",
+          "motherboard": "motherboard_011",
+          "cooler": "cooler_011",
+          "case": "case_011",
+          "psu": "psu_009"
+        },
+        "high": {
+          "gpu": "gpu_007",
+          "cpu": "cpu_006",
+          "ram": "ram_012",
+          "storage": "storage_012",
+          "motherboard": "motherboard_012",
+          "cooler": "cooler_012",
+          "case": "case_012",
+          "psu": "psu_006"
+        }
+      }
+    },
+    "digital_art": {
+      "name": "digital_art",
+      "budget_allocation_percent": {
+        "gpu": 30,
+        "cpu": 25,
+        "ram": 20,
+        "storage": 10,
+        "motherboard": 8,
+        "cooler": 4,
+        "case": 2,
+        "psu": 1
+      },
+      "options_by_tier": {
+        "entry": {
+          "gpu": "gpu_004",
+          "cpu": "cpu_001",
+          "ram": "ram_013",
+          "storage": "storage_013",
+          "motherboard": "motherboard_013",
+          "cooler": "cooler_013",
+          "case": "case_013",
+          "psu": "psu_010"
+        },
+        "mid": {
+          "gpu": "gpu_008",
+          "cpu": "cpu_010",
+          "ram": "ram_014",
+          "storage": "storage_014",
+          "motherboard": "motherboard_014",
+          "cooler": "cooler_014",
+          "case": "case_014",
+          "psu": "psu_011"
+        },
+        "high": {
+          "gpu": "gpu_003",
+          "cpu": "cpu_005",
+          "ram": "ram_015",
+          "storage": "storage_015",
+          "motherboard": "motherboard_015",
+          "cooler": "cooler_015",
+          "case": "case_015",
+          "psu": "psu_012"
+        }
+      }
+    },
+    "music_production": {
+      "name": "music_production",
+      "budget_allocation_percent": {
+        "gpu": 15,
+        "cpu": 30,
+        "ram": 20,
+        "storage": 20,
+        "motherboard": 8,
+        "cooler": 4,
+        "case": 2,
+        "psu": 1
+      },
+      "options_by_tier": {
+        "entry": {
+          "gpu": "gpu_009",
+          "cpu": "cpu_004",
+          "ram": "ram_016",
+          "storage": "storage_016",
+          "motherboard": "motherboard_016",
+          "cooler": "cooler_016",
+          "case": "case_016",
+          "psu": "psu_013"
+        },
+        "mid": {
+          "gpu": "gpu_010",
+          "cpu": "cpu_005",
+          "ram": "ram_017",
+          "storage": "storage_017",
+          "motherboard": "motherboard_017",
+          "cooler": "cooler_017",
+          "case": "case_017",
+          "psu": "psu_014"
+        },
+        "high": {
+          "gpu": "gpu_011",
+          "cpu": "cpu_006",
+          "ram": "ram_018",
+          "storage": "storage_018",
+          "motherboard": "motherboard_018",
+          "cooler": "cooler_018",
+          "case": "case_018",
+          "psu": "psu_015"
+        }
+      }
+    }
+  }
+}
