@@ -1,26 +1,47 @@
 [
   {
-    "id": "ai-fan-tuning",
-    "title": "AI-assisted fan curves cut thermals by 8°C",
-    "summary": "A lightweight ML profile reads GPU and CPU telemetry and adjusts fans per scene to reduce heat without adding noise. The model learns which game engines or creative workloads spike thermals and applies preemptive ramping. It also keeps fan changes gradual so acoustics stay consistent across short bursts. Early lab tests show about an 8 C drop on sustained GPU loads with the same average RPM. That extra headroom helps the GPU hold higher boost clocks for longer. The profile can be tuned per case airflow and cooler size. Users should still set safe minimum fan speeds to avoid heat soak during idle-to-load transitions. Once trained, the curve exports as a standard BIOS or software fan profile. This makes it easy to share across similar builds for repeatable results.",
-    "source": "BuildPro Labs",
-    "link": "https://example.com/articles/ai-fan-curves",
-    "tags": ["Cooling", "AI Optimization"]
+    "id": "rx-6700-xt-driver",
+    "title": "Radeon driver refresh focuses on RX 6000-series stability",
+    "summary": "Recent Radeon Software updates focus on stability improvements and game profiles that apply to the RX 6700 XT class. If you are seeing frame pacing spikes or shader cache stutter, grab the latest release and reset the driver profile for clean testing.",
+    "source": "AMD Driver Notes",
+    "link": "https://www.amd.com/en/support",
+    "related": "AMD Radeon RX 6700 XT",
+    "tags": ["GPU", "Drivers"]
   },
   {
-    "id": "psu-eco-sweep",
-    "title": "New PSU eco modes trim idle draw by 15%",
-    "summary": "Firmware updates for 80+ Gold units now support staged rail sleeping to cut idle draw. The PSU lowers switching losses when the system is in light desktop use or waiting on renders. Some models also clamp transient spikes to keep the fan from spin cycling. The result is about 15 percent lower idle power without hurting stability. The feature is most useful for creators who leave machines on overnight and in studios with multiple rigs. Builders should verify the motherboard supports deep idle states to realize full savings. Eco mode is usually optional and can be toggled per workflow. Power meters show the biggest gains when paired with efficient GPUs and NVMe storage. The update can be applied through vendor tools or onboard USB firmware flash.",
-    "source": "Power Hardware Weekly",
-    "link": "https://example.com/articles/psu-eco-mode",
-    "tags": ["Power", "Efficiency"]
+    "id": "rtx-4070-super-driver",
+    "title": "GeForce driver release improves new game profiles",
+    "summary": "The latest GeForce driver package includes updated profiles and performance fixes targeting RTX 40-series cards. For the RTX 4070 Super, check the release notes for game-ready and creator app optimizations before you finalize a build.",
+    "source": "NVIDIA Driver Notes",
+    "link": "https://www.nvidia.com/en-us/geforce/drivers/",
+    "related": "NVIDIA GeForce RTX 4070 Super",
+    "tags": ["GPU", "Drivers"]
   },
   {
-    "id": "cache-warmers",
-    "title": "Cache warmers boost compile workflows",
-    "summary": "Pinning hot project assets to a PCIe 4.0 scratch SSD halves build times for large repos. Cache warmers keep shaders, headers, and intermediate files hot across sessions. This cuts cold start thrash when switching branches or opening big scenes. Teams see the biggest wins in Unreal, Unity, and Chromium scale builds. The method pairs well with high IOPS drives and a generous SLC cache. It also reduces RAM pressure by avoiding oversized in-memory caches. Users should set a dedicated scratch volume so the OS drive does not fragment. A simple scheduled task can refresh the cache after nightly pulls. The approach is low risk and can be rolled back by removing the warm list. For laptops, it helps battery life by shortening peak compile time.",
-    "source": "DevOps Compute",
-    "link": "https://example.com/articles/cache-warmers",
-    "tags": ["Storage", "Workstation"]
+    "id": "ryzen-7800x3d-agesa",
+    "title": "AM5 BIOS updates improve memory compatibility",
+    "summary": "Recent AM5 BIOS drops with newer AGESA revisions can improve DDR5 stability and EXPO training. If you are pairing a Ryzen 7 7800X3D with higher-speed DDR5, update your board firmware before tuning.",
+    "source": "Motherboard Vendor",
+    "link": "https://www.amd.com/en/products/processors/ryzen",
+    "related": "AMD Ryzen 7 7800X3D",
+    "tags": ["CPU", "Firmware"]
+  },
+  {
+    "id": "gen4-nvme-firmware",
+    "title": "Gen4 NVMe firmware notes highlight sustained-write gains",
+    "summary": "Several Gen4 NVMe drive vendors have released firmware patches aimed at long-write consistency. If you are using a 2TB Gen4 NVMe drive for media caches, check for updates to keep sustained performance steady.",
+    "source": "SSD Firmware Advisory",
+    "link": "https://www.westerndigital.com/support",
+    "related": "2TB NVMe SSD (Gen4)",
+    "tags": ["Storage", "Firmware"]
+  },
+  {
+    "id": "psu-efficiency-850w",
+    "title": "Gold-rated PSU updates target lower idle noise",
+    "summary": "Some 850W 80+ Gold platforms have introduced quieter fan curves and improved low-load efficiency. If your build is noise-sensitive, check the vendor firmware or fan toggle guidance for your model.",
+    "source": "PSU Vendor Update",
+    "link": "https://seasonic.com/support",
+    "related": "850W 80+ Gold PSU",
+    "tags": ["Power", "Acoustics"]
   }
 ]

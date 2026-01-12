@@ -193,6 +193,12 @@ body {
 button.danger { background: transparent; border: 1px solid #ef4444; color: #ef4444; }
 .use-case-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .use-case-grid.mini { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.use-case-grid.guide {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  justify-content: center;
+  max-width: 980px;
+  margin: 0 auto;
+}
 .use-case-option {
   text-align: left;
   cursor: pointer;

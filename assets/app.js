@@ -73,12 +73,16 @@ const tierKeyMap = {
 };
 
 const SAVED_KEY = "pcbuildpro_saved_builds";
+const CUSTOM_NEWS_KEY = "pcbuildpro_custom_news";
+const ADMIN_KEY = "pcbuildpro_admin";
+const ADMIN_PASSWORD = "Mera1app";
 
 const routes = {
   HOME: "#/",
   USE_CASES: "#/use-cases",
   COMPONENTS: "#/components",
   PLANNER: "#/planner",
+  GUIDE_CASES: "#/guide-cases",
   BUILD: "#/build",
   NEWS: "#/news",
   CUSTOM_NEWS: "#/custom-news",
@@ -116,9 +120,7 @@ function Nav({ current, onNav }) {
     { label: "Home", hash: routes.HOME },
     { label: "Use Cases", hash: routes.USE_CASES },
     { label: "Components", hash: routes.COMPONENTS },
-    { label: "Budget Calculator", hash: routes.PLANNER },
-    { label: "News", hash: routes.NEWS },
-    { label: "Custom News", hash: routes.CUSTOM_NEWS },
+    { label: "News", hash: routes.CUSTOM_NEWS },
     { label: "Saved Builds", hash: routes.SAVED },
   ];
 
@@ -178,9 +180,6 @@ function Home({ onJumpToGuides, onPickTier }) {
           <div className="flex" style={{ justifyContent: "center" }}>
             <button className="btn primary lg" onClick={onJumpToGuides}>
               Start Building Now
-            </button>
-            <button className="btn ghost lg" onClick={onJumpToGuides}>
-              View Featured Guides
             </button>
           </div>
         </div>
@@ -277,41 +276,51 @@ function UseCaseGrid({ matrix, onSelect }) {
   );
 }
 
-function UseCaseModal({ open, matrix, tier, selected = [], onToggle, onConfirm, onClose }) {
-  if (!open) return null;
-  const entries = Object.values(matrix?.use_cases || {});
+function GuideUseCaseScreen({ matrix, tier, selected, onToggle, onConfirm, onBack }) {
+  if (!matrix) return <div className="card">Loading use cases...</div>;
+  const entries = Object.values(matrix.use_cases || {});
+  const tierLabel = tierLabels[tier] || "Custom tier";
   const isActive = (slug) => selected.includes(slug);
   return (
-    <div className="modal-backdrop">
-      <div className="modal stack use-case-modal">
-        <h3>Select use cases</h3>
-        <p className="muted">Pick one or more scenarios for this tier.</p>
-        {!matrix && <p className="muted">Loading use case matrix...</p>}
-        <div className="use-case-grid mini">
-          {entries.map((useCase) => {
-            const label = formatUseCaseLabel(useCase.name);
-            const desc = useCaseDescriptions[useCase.name] || `${label} workflows`;
-            const active = isActive(useCase.name);
-            return (
-              <button
-                key={useCase.name}
-                className={`card use-case-option ${active ? "selected" : ""}`}
-                onClick={() => onToggle(useCase.name)}
-              >
-                <strong>{label}</strong>
-                <span className="muted">{desc}</span>
-              </button>
-            );
-          })}
-        </div>
-        <div className="flex" style={{ justifyContent: "space-between" }}>
-          <button className="btn ghost" onClick={onClose}>
-            Cancel
-          </button>
-          <button className="btn" disabled={!selected.length} onClick={onConfirm}>
-            Generate build
+    <div className="stack">
+      <div className="card stack">
+        <div className="flex" style={{ justifyContent: "space-between", alignItems: "center" }}>
+          <div>
+            <h2 className="section-title" style={{ marginBottom: 6 }}>Choose your use cases</h2>
+            <p className="muted">Tier: {tierLabel}. Pick one or more scenarios for this build guide.</p>
+          </div>
+          <button className="btn ghost" onClick={onBack}>
+            Back
           </button>
         </div>
+      </div>
+      <div className="use-case-grid guide">
+        {entries.map((useCase) => {
+          const label = formatUseCaseLabel(useCase.name);
+          const desc = useCaseDescriptions[useCase.name] || `${label} workflows`;
+          const active = isActive(useCase.name);
+          return (
+            <button
+              key={useCase.name}
+              className={`card use-case-option ${active ? "selected" : ""}`}
+              onClick={() => onToggle(useCase.name)}
+            >
+              <strong>{label}</strong>
+              <span className="muted">{desc}</span>
+              <span className="muted">
+                GPU {useCase.budget_allocation_percent.gpu}% · CPU {useCase.budget_allocation_percent.cpu}% · RAM {useCase.budget_allocation_percent.ram}%
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex" style={{ justifyContent: "space-between" }}>
+        <button className="btn ghost" onClick={onBack}>
+          Cancel
+        </button>
+        <button className="btn" disabled={!selected.length} onClick={onConfirm}>
+          Generate build
+        </button>
       </div>
     </div>
   );
@@ -565,17 +574,108 @@ function News({ articles }) {
   );
 }
 
-function CustomNews({ articles }) {
+function CustomNews({ articles, onAdd, onDelete }) {
+  const [draft, setDraft] = useState({
+    title: "",
+    related: "",
+    source: "",
+    link: "",
+    summary: "",
+  });
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    try {
+      setIsAdmin(localStorage.getItem(ADMIN_KEY) === "true");
+    } catch (err) {
+      setIsAdmin(false);
+    }
+  }, []);
+  const onSubmit = (e) => {
+    e.preventDefault();
+    if (!draft.title.trim() || !draft.related.trim()) return;
+    onAdd({
+      title: draft.title.trim(),
+      related: draft.related.trim(),
+      source: draft.source.trim() || "Community",
+      link: draft.link.trim(),
+      summary: draft.summary.trim(),
+    });
+    setDraft({ title: "", related: "", source: "", link: "", summary: "" });
+  };
+
   return (
     <div className="stack">
-      <h2 className="section-title">Custom Optimization News</h2>
-      <p className="muted">In-house dispatches about squeezing more performance, efficiency, and stability from your builds.</p>
+      <h2
+        className="section-title"
+        onDoubleClick={() => {
+          try {
+            const input = window.prompt("Enter admin password");
+            if (input === ADMIN_PASSWORD) {
+              localStorage.setItem(ADMIN_KEY, "true");
+              setIsAdmin(true);
+            } else if (input !== null) {
+              setIsAdmin(false);
+              window.alert("Incorrect password.");
+            }
+          } catch (err) {
+            setIsAdmin(false);
+          }
+        }}
+        title="Double-click to enter admin mode"
+      >
+        News
+      </h2>
+      <p className="muted">Component updates, drivers, and platform changes tied to the parts you use.</p>
+      {isAdmin && <div className="muted">Admin mode enabled.</div>}
+      {isAdmin && (
+        <form className="card stack" onSubmit={onSubmit}>
+          <h3>Add a news post</h3>
+          <div className="grid cards">
+            <input
+              className="search-input"
+              placeholder="Title (required)"
+              value={draft.title}
+              onChange={(e) => setDraft((prev) => ({ ...prev, title: e.target.value }))}
+            />
+            <input
+              className="search-input"
+              placeholder="Related part (required)"
+              value={draft.related}
+              onChange={(e) => setDraft((prev) => ({ ...prev, related: e.target.value }))}
+            />
+            <input
+              className="search-input"
+              placeholder="Source"
+              value={draft.source}
+              onChange={(e) => setDraft((prev) => ({ ...prev, source: e.target.value }))}
+            />
+            <input
+              className="search-input"
+              placeholder="Link (optional)"
+              value={draft.link}
+              onChange={(e) => setDraft((prev) => ({ ...prev, link: e.target.value }))}
+            />
+          </div>
+          <textarea
+            className="search-input"
+            placeholder="Summary"
+            rows="4"
+            value={draft.summary}
+            onChange={(e) => setDraft((prev) => ({ ...prev, summary: e.target.value }))}
+          />
+          <div>
+            <button className="btn primary" type="submit">
+              Publish
+            </button>
+          </div>
+        </form>
+      )}
       <div className="grid cards">
         {articles.map((item) => (
           <div className="card stack" key={item.id}>
             <div className="flex" style={{ justifyContent: "space-between" }}>
               <span className="badge">{item.source}</span>
-              <span className="badge">{item.tags?.join(", ") || "Custom"}</span>
+              <span className="badge">{item.related || item.tags?.join(", ") || "Custom"}</span>
             </div>
             <h3>{item.title}</h3>
             <p className="muted">{item.summary}</p>
@@ -583,6 +683,11 @@ function CustomNews({ articles }) {
               <a className="btn secondary" href={item.link} target="_blank" rel="noreferrer">
                 Read more
               </a>
+            )}
+            {isAdmin && (
+              <button className="btn secondary danger" onClick={() => onDelete(item.id)}>
+                Delete
+              </button>
             )}
           </div>
         ))}
@@ -600,6 +705,13 @@ function generateCombinedBuild(matrix, useCaseKeys = [], tierId) {
   const catalog = matrix.catalog || {};
   const uniqueKeys = [...new Set(useCaseKeys)].filter((key) => matrix.use_cases?.[key]);
   if (!uniqueKeys.length) return null;
+
+  const getComponentPrice = (component) => {
+    const newegg = component?.price_newegg_usd;
+    if (Number.isFinite(newegg) && newegg > 0) return newegg;
+    const min = component?.price_usd?.min;
+    return Number.isFinite(min) ? min : 0;
+  };
 
   const allocations = {};
   uniqueKeys.forEach((key) => {
@@ -622,12 +734,15 @@ function generateCombinedBuild(matrix, useCaseKeys = [], tierId) {
     candidateIds.forEach((componentId) => {
       const found = catalog[category]?.find((item) => item.id === componentId);
       if (!found) return;
-      const price = found.price_usd?.min || 0;
-      const current = component?.price_usd?.min || 0;
+      const price = getComponentPrice(found);
+      const current = getComponentPrice(component);
       if (!component || price > current) component = found;
     });
+    if (!component && catalog[category]?.length) {
+      component = catalog[category][0];
+    }
     const displayName = component?.name || `${category.toUpperCase()} recommendation`;
-    const price = component?.price_usd?.min ?? allocatedBudget;
+    const price = component ? getComponentPrice(component) : allocatedBudget;
     const reasonParts = [`Max allocation ${allocationPercent}% (~${currency(allocatedBudget)})`];
     if (component) reasonParts.push(`Selected: ${component.name}`);
     return {
@@ -656,7 +771,10 @@ function flattenCatalog(matrix) {
       list.push({
         type: category,
         name: item.name,
-        price: item.price_usd?.min || 0,
+        price:
+          (Number.isFinite(item.price_newegg_usd) && item.price_newegg_usd > 0
+            ? item.price_newegg_usd
+            : item.price_usd?.min) || 0,
         tags: item.tags || [],
       });
     });
@@ -697,8 +815,16 @@ function App() {
     fetch("custom_news.json")
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data)) setCustomNews(data);
-        else throw new Error("Unexpected news format");
+        if (!Array.isArray(data)) throw new Error("Unexpected news format");
+        let stored = [];
+        try {
+          const raw = localStorage.getItem(CUSTOM_NEWS_KEY);
+          stored = raw ? JSON.parse(raw) : [];
+        } catch (err) {
+          console.warn("Failed to read custom news cache", err);
+        }
+        if (Array.isArray(stored) && stored.length) setCustomNews(stored);
+        else setCustomNews(data);
       })
       .catch((err) => {
         console.error("Failed to load custom news", err);
@@ -710,17 +836,16 @@ function App() {
     localStorage.setItem(SAVED_KEY, JSON.stringify(savedBuilds));
   }, [savedBuilds]);
 
+  useEffect(() => {
+    localStorage.setItem(CUSTOM_NEWS_KEY, JSON.stringify(customNews));
+  }, [customNews]);
+
   const handleGenerate = (useCaseInput, tierId) => {
     const list = (Array.isArray(useCaseInput) ? useCaseInput : [useCaseInput]).filter(Boolean);
     const generated = generateCombinedBuild(matrix, list, tierId);
     if (!generated) return;
     setBuild(generated);
     navigate(routes.BUILD);
-  };
-
-  const openUseCasePicker = (tierId) => {
-    setPendingTier(tierId);
-    setPendingSelections([]);
   };
 
   const closeUseCasePicker = () => setPendingTier(null);
@@ -736,6 +861,7 @@ function App() {
     handleGenerate(pendingSelections, pendingTier);
     setPendingTier(null);
     setPendingSelections([]);
+    navigate(routes.BUILD);
   };
 
   const handleSaveBuild = (name) => {
@@ -765,6 +891,12 @@ function App() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const startGuideFlow = (tier) => {
+    setPendingTier(tier);
+    setPendingSelections([]);
+    navigate(routes.GUIDE_CASES);
+  };
+
   const routeContent = () => {
     if (hash.startsWith(routes.BUILD) && build) {
       return <BuildResult build={build} onBack={() => navigate(routes.PLANNER)} onSave={handleSaveBuild} />;
@@ -779,10 +911,37 @@ function App() {
       return customNewsError ? (
         <div className="card" style={{ borderColor: "#ef4444", color: "#ef4444" }}>{customNewsError}</div>
       ) : (
-        <CustomNews articles={customNews} />
+        <CustomNews
+          articles={customNews}
+          onAdd={(entry) => {
+            const item = {
+              id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              ...entry,
+            };
+            setCustomNews((prev) => [item, ...prev]);
+          }}
+          onDelete={(id) => setCustomNews((prev) => prev.filter((item) => item.id !== id))}
+        />
       );
+    if (hash === routes.GUIDE_CASES) {
+      if (!pendingTier) return <Home onJumpToGuides={scrollToGuides} onPickTier={startGuideFlow} />;
+      return (
+        <GuideUseCaseScreen
+          matrix={matrix}
+          tier={pendingTier}
+          selected={pendingSelections}
+          onToggle={togglePendingSelection}
+          onConfirm={confirmPendingSelection}
+          onBack={() => {
+            setPendingTier(null);
+            setPendingSelections([]);
+            navigate(routes.HOME);
+          }}
+        />
+      );
+    }
     if (hash === routes.SAVED) return <SavedBuilds builds={savedBuilds} onDelete={deleteSavedBuild} onLoad={loadSavedBuild} />;
-    return <Home onJumpToGuides={scrollToGuides} onPickTier={(tier) => openUseCasePicker(tier)} />;
+    return <Home onJumpToGuides={scrollToGuides} onPickTier={startGuideFlow} />;
   };
 
   return (
@@ -792,18 +951,6 @@ function App() {
         {matrixError && <div className="card" style={{ borderColor: "#ef4444", color: "#ef4444" }}>{matrixError}</div>}
         {routeContent()}
       </div>
-      <UseCaseModal
-        open={!!pendingTier}
-        matrix={matrix}
-        tier={pendingTier}
-        selected={pendingSelections}
-        onToggle={togglePendingSelection}
-        onConfirm={confirmPendingSelection}
-        onClose={() => {
-          setPendingTier(null);
-          setPendingSelections([]);
-        }}
-      />
     </>
   );
 }
